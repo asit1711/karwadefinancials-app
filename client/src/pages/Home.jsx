@@ -1,25 +1,22 @@
 import Hero from '../components/Hero';
-import Partners from '../components/Partners';
-import About from '../components/About';
-import Services from '../components/Services';
-import Features from '../components/Features';
-import Testimonials from '../components/Testimonials';
-import Blog from '../components/Blog';
-import CTA from '../components/CTA';
+import Story from '../components/Story';
+import ServicesRail from '../components/ServicesRail';
+import Calculators from '../components/Calculators';
+import { Cta, Faq, Partners, Process, Stats, WhyUs } from '../components/HomeSections';
 
-const Home = () => {
+export default function Home() {
   return (
-    <div className="home">
+    <main>
       <Hero />
       <Partners />
-      <About />
-      <Services />
-      <Features />
-      <Testimonials />
-      <Blog />
-      <CTA />
-    </div>
+      <Stats />
+      <Story />
+      <ServicesRail />
+      <Calculators />
+      <WhyUs />
+      <Process />
+      <Faq />
+      <Cta />
+    </main>
   );
-};
-
-export default Home;
+}
