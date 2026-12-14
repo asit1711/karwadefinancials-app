@@ -1,127 +1,79 @@
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { FaHome, FaCar, FaHeartbeat, FaBriefcase, FaUmbrella, FaGraduationCap, FaCheckCircle } from 'react-icons/fa';
-import '../styles/ServicesPage.css';
+import { Link, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { FiArrowUpRight } from 'react-icons/fi';
+import PageHero from '../components/PageHero';
+import { Cta } from '../components/HomeSections';
+import { categories, services } from '../data/site';
 
-const Services = () => {
-  const services = [
-    {
-      icon: <FaHome />,
-      image:
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-      title: 'Home Insurance',
-      description: 'Comprehensive coverage for your home and belongings. Protect your investment with flexible plans.',
-      features: [
-        'Property damage coverage',
-        'Personal belongings protection',
-        'Liability coverage',
-        'Additional living expenses'
-      ]
-    },
-    {
-      icon: <FaCar />,
-      image:
-        'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80',
-      title: 'Auto Insurance',
-      description: 'Full protection for your vehicles with competitive rates and excellent roadside assistance.',
-      features: [
-        'Collision coverage',
-        'Comprehensive coverage',
-        'Liability coverage',
-        '24/7 roadside assistance'
-      ]
-    },
-    {
-      icon: <FaHeartbeat />,
-      image:
-        'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80',
-      title: 'Life Insurance',
-      description: "Secure your family's future with our range of life insurance products and financial planning.",
-      features: ['Term life insurance', 'Whole life insurance', 'Universal life insurance', 'Critical illness coverage']
-    },
-    {
-      icon: <FaBriefcase />,
-      image:
-        'https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80',
-      title: 'Business Insurance',
-      description: 'Safeguard your business with comprehensive commercial insurance solutions.',
-      features: ['General liability', 'Property insurance', 'Workers compensation', 'Business interruption']
-    },
-    {
-      icon: <FaUmbrella />,
-      image:
-        'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
-      title: 'Umbrella Coverage',
-      description: 'Extra liability protection beyond your standard policy limits for complete peace of mind.',
-      features: ['Extended liability limits', 'Coverage beyond home/auto', 'Legal defense costs', 'Worldwide coverage']
-    },
-    {
-      icon: <FaGraduationCap />,
-      image:
-        'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
-      title: 'Education Planning',
-      description: "Save for your children's future education with our specialized investment plans.",
-      features: ['College savings plans', 'Tax-advantaged accounts', 'Investment guidance', 'Goal-based planning']
-    }
-  ];
+const labelOf = Object.fromEntries(categories.map((c) => [c.id, c.label]));
+
+export default function Services() {
+  const [params, setParams] = useSearchParams();
+  const requested = params.get('category');
+  const active = categories.some((c) => c.id === requested) ? requested : 'all';
+  const list = active === 'all' ? services : services.filter((s) => s.cat === active);
+
+  const pick = (id) => setParams(id === 'all' ? {} : { category: id }, { replace: true, preventScrollReset: true });
 
   return (
-    <div className="services-page">
-      <section className="page-hero">
+    <main>
+      <PageHero
+        eyebrow="Services"
+        title="Everything your money needs, in one place."
+        text={`${services.length} services across investing, insurance and planning. Filter by what you are looking for.`}
+      />
+
+      <section className="catalog">
         <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1>Our Services</h1>
-            <p>Comprehensive financial solutions tailored to your needs</p>
+          <div className="chips chips-filter" role="group" aria-label="Filter services">
+            {[{ id: 'all', label: 'All services' }, ...categories].map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className={`chip chip-light${active === c.id ? ' is-on' : ''}`}
+                aria-pressed={active === c.id}
+                onClick={() => pick(c.id)}
+              >
+                {c.label}
+                <span className="chip-count tabular">
+                  {c.id === 'all' ? services.length : services.filter((s) => s.cat === c.id).length}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <motion.div layout className="catalog-grid">
+            <AnimatePresence mode="popLayout">
+              {list.map((s) => {
+                const Icon = s.icon;
+                return (
+                  <motion.article
+                    layout
+                    key={s.title}
+                    className="catalog-card"
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.94 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="catalog-card-top">
+                      <span className="rail-icon"><Icon aria-hidden="true" /></span>
+                      <span className="rail-cat">{labelOf[s.cat]}</span>
+                    </div>
+                    <h2>{s.title}</h2>
+                    <p>{s.text}</p>
+                    <Link to={`/contact?topic=${encodeURIComponent(s.title)}`} className="text-link">
+                      Ask about this <FiArrowUpRight aria-hidden="true" />
+                    </Link>
+                  </motion.article>
+                );
+              })}
+            </AnimatePresence>
           </motion.div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="services-detailed">
-            {services.map((service, index) => (
-              <motion.article
-                key={service.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                viewport={{ once: true }}
-                className="service-detail"
-              >
-                <img src={service.image} alt={service.title} className="service-detail-image" loading="lazy" />
-
-                <div className="service-detail-content">
-                  <div className="service-heading">
-                    <span className="service-detail-icon">{service.icon}</span>
-                    <h2>{service.title}</h2>
-                  </div>
-
-                  <p className="service-description">{service.description}</p>
-                  <ul className="service-features">
-                    {service.features.map((feature) => (
-                      <li key={feature}>
-                        <FaCheckCircle /> {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    to={`/contact?subject=${encodeURIComponent(`Quote Request - ${service.title}`)}`}
-                    className="btn btn-primary"
-                  >
-                    Get a Quote
-                  </Link>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+      <Cta />
+    </main>
   );
-};
-
-export default Services;
+}

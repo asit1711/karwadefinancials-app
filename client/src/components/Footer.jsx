@@ -1,78 +1,63 @@
 import { Link } from 'react-router-dom';
-import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
-import '../styles/Footer.css';
+import { FiMail, FiMapPin, FiMessageCircle, FiPhone } from 'react-icons/fi';
+import { categories, site } from '../data/site';
 
-const Footer = () => {
+export default function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-main">
-        <div className="container">
-          <div className="footer-grid">
-            <div className="footer-section">
-              <h3>Karwade Financial</h3>
-              <p>
-                Your trusted partner in financial security since 1986. We provide comprehensive insurance and financial solutions for individuals and businesses.
-              </p>
-              <div className="social-links">
-                <a href="#" aria-label="Facebook"><FaFacebook /></a>
-                <a href="#" aria-label="Twitter"><FaTwitter /></a>
-                <a href="#" aria-label="LinkedIn"><FaLinkedin /></a>
-                <a href="#" aria-label="Instagram"><FaInstagram /></a>
-              </div>
-            </div>
-            
-            <div className="footer-section">
-              <h4>Quick Links</h4>
-              <ul>
-                <li><Link to="/">Home</Link></li>
-                <li><Link to="/about">About Us</Link></li>
-                <li><Link to="/services">Services</Link></li>
-                <li><Link to="/contact">Contact</Link></li>
-              </ul>
-            </div>
-            
-            <div className="footer-section">
-              <h4>Our Services</h4>
-              <ul>
-                <li><Link to="/contact?subject=Quote%20Request%20-%20Home%20Insurance">Home Insurance</Link></li>
-                <li><Link to="/contact?subject=Quote%20Request%20-%20Auto%20Insurance">Auto Insurance</Link></li>
-                <li><Link to="/contact?subject=Quote%20Request%20-%20Life%20Insurance">Life Insurance</Link></li>
-                <li><Link to="/contact?subject=Quote%20Request%20-%20Business%20Insurance">Business Insurance</Link></li>
-              </ul>
-            </div>
-            
-            <div className="footer-section">
-              <h4>Contact Info</h4>
-              <ul className="contact-list">
-                <li>
-                  <FaMapMarkerAlt />
-                  <span>National Indian Mutual Building, Mount Road, Sadar, Nagpur Maharashtra - 440001</span>
-                </li>
-                <li>
-                  <FaPhone />
-                  <a href="tel:+919822237375">+91 9822237375</a>
-                </li>
-                <li>
-                  <FaEnvelope />
-                  <a href="mailto:info@karwadefinancial.com">info@karwadefinancial.com</a>
-                </li>
-              </ul>
-              <div className="hours">
-                <strong>Open Hours:</strong>
-                <p>Mon - Fri: 9am - 6pm<br />Sat: 10am - 4pm<br />Sun: Closed</p>
-              </div>
-            </div>
+      <div className="container">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <Link to="/" className="brand">
+              <span className="brand-mark" aria-hidden="true">K</span>
+              <span className="brand-name">Karwade<span> Financial</span></span>
+            </Link>
+            <p>Mutual funds, LIC, insurance and financial planning for Nagpur families since {site.since}.</p>
+          </div>
+
+          <div>
+            <h3>Services</h3>
+            <ul>
+              {categories.map((c) => (
+                <li key={c.id}><Link to={`/services?category=${c.id}`}>{c.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3>Company</h3>
+            <ul>
+              <li><Link to="/about">About</Link></li>
+              <li><Link to="/services">All services</Link></li>
+              <li><Link to="/#calculators">Calculators</Link></li>
+              <li><Link to="/contact">Book a consultation</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Reach us</h3>
+            <ul className="footer-contact">
+              <li><FiPhone aria-hidden="true" /><a href={site.phoneHref}>{site.phone}</a></li>
+              <li><FiMessageCircle aria-hidden="true" /><a href={site.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></li>
+              <li><FiMail aria-hidden="true" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><FiMapPin aria-hidden="true" /><span>{site.addressLines.join(', ')}</span></li>
+            </ul>
           </div>
         </div>
-      </div>
-      
-      <div className="footer-bottom">
-        <div className="container">
-          <p>&copy; 2026 Karwade Financial. All rights reserved.</p>
+
+        <p className="footer-legal">
+          Mutual fund investments are subject to market risks. Read all scheme related documents carefully. Past
+          performance is not an indicator of future returns. Calculators on this site are illustrations and not a
+          promise of returns. Insurance is the subject matter of solicitation.
+          {site.arn && ` AMFI-registered Mutual Fund Distributor, ${site.arn}.`}
+          {site.irdai && ` ${site.irdai}.`}
+        </p>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+          <span>Nagpur, India</span>
         </div>
       </div>
+      <div className="footer-wordmark" aria-hidden="true">Karwade</div>
     </footer>
   );
-};
-
-export default Footer;
+}
