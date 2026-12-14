@@ -75,3 +75,17 @@ export const formatINR = (n) => {
   if (n >= 1e5) return `₹${(n / 1e5).toFixed(1)} L`;
   return `₹${Math.round(n).toLocaleString('en-IN')}`;
 };
+
+export const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+export const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** The next six days the office is open. */
+export function nextOpenDays() {
+  const days = [];
+  const d = new Date();
+  while (days.length < 6) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() !== 0) days.push(new Date(d));
+  }
+  return days;
+}

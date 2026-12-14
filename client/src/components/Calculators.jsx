@@ -1,17 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { FiArrowUpRight } from 'react-icons/fi';
-import { Reveal, SectionHead } from './ui';
+import { SectionHead } from './ui';
 import { formatINR } from '../data/site';
 
 function Slider({ id, label, value, display, min, max, step, onChange }) {
-  const pct = ((value - min) / (max - min)) * 100;
   return (
     <div className="field-range">
       <div className="field-range-head">
         <label htmlFor={id}>{label}</label>
-        <output htmlFor={id} className="tabular">{display}</output>
+        <output htmlFor={id} className="num">{display}</output>
       </div>
       <input
         id={id}
@@ -21,7 +18,6 @@ function Slider({ id, label, value, display, min, max, step, onChange }) {
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        style={{ '--pct': `${pct}%` }}
       />
     </div>
   );
@@ -60,28 +56,24 @@ function SipCalc() {
         <p className="calc-note">An illustration, not a promise. Mutual fund returns are not guaranteed and the return above is your assumption.</p>
       </div>
       <div className="calc-result">
-        <div className="calc-figures">
-          <div><small>You invest</small><strong className="tabular">{formatINR(invested)}</strong></div>
-          <div><small>Estimated growth</small><strong className="tabular">{formatINR(total - invested)}</strong></div>
-          <div className="is-key"><small>Value at the end</small><strong className="tabular">{formatINR(total)}</strong></div>
-        </div>
-        <svg viewBox="0 0 600 236" className="calc-chart" role="img" aria-label="Chart of amount invested against estimated value over time">
-          <defs>
-            <linearGradient id="calcFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#c8f56a" stopOpacity="0.4" />
-              <stop offset="1" stopColor="#c8f56a" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d="M8 18H592M8 88H592M8 158H592M8 228H592" stroke="rgba(255,255,255,.1)" strokeWidth="1" />
-          <path d={areaPath} fill="url(#calcFill)" />
-          <path d={investPath} fill="none" stroke="rgba(255,255,255,.5)" strokeWidth="2" strokeDasharray="6 7" />
-          <path d={valuePath} fill="none" stroke="#c8f56a" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-        </svg>
-        <div className="calc-axis"><span>Today</span><span>Year {yrs}</span></div>
-        <div className="hv-legend">
-          <span><i className="lg-lime" /> Estimated value</span>
-          <span><i className="lg-dash" /> Amount invested</span>
-        </div>
+        <p className="calc-key"><span>Value at the end</span><strong className="num">{formatINR(total)}</strong></p>
+        <dl className="ruled calc-rows">
+          <div><dt>You invest</dt><dd className="num">{formatINR(invested)}</dd></div>
+          <div><dt>Estimated growth</dt><dd className="num">{formatINR(total - invested)}</dd></div>
+        </dl>
+        <figure className="calc-figure">
+          <svg viewBox="0 0 600 236" className="calc-chart" role="img" aria-label="Chart of amount invested against estimated value over time">
+            <path className="chart-grid" d="M8 18H592M8 88H592M8 158H592M8 228H592" />
+            <path className="chart-area" d={areaPath} />
+            <path className="chart-invest" d={investPath} />
+            <path className="chart-value" d={valuePath} />
+          </svg>
+          <figcaption>
+            <span>Today to year {yrs}</span>
+            <span className="legend legend--value">Estimated value</span>
+            <span className="legend legend--invest">Amount invested</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   );
@@ -107,9 +99,9 @@ function GoalCalc() {
   const paid = sip * n;
 
   const rows = [
-    ['Cost today', formatINR(cost), (cost / future) * 100, 'bar-muted'],
-    ['What you put in', formatINR(paid), Math.min(100, (paid / future) * 100), 'bar-soft'],
-    ['Cost when you need it', formatINR(future), 100, 'bar-lime'],
+    ['Cost today', formatINR(cost), (cost / future) * 100, ''],
+    ['What you put in', formatINR(paid), Math.min(100, (paid / future) * 100), ''],
+    ['Cost when you need it', formatINR(future), 100, ' is-key'],
   ];
 
   return (
@@ -120,7 +112,7 @@ function GoalCalc() {
             <button
               key={label}
               type="button"
-              className={`chip${goal === idx ? ' is-on' : ''}`}
+              className="chip"
               aria-pressed={goal === idx}
               onClick={() => { setGoal(idx); setCost(c); setYrs(y); }}
             >
@@ -134,18 +126,16 @@ function GoalCalc() {
         <p className="calc-note">Assumes prices rise 6% a year. An illustration only; returns are not guaranteed.</p>
       </div>
       <div className="calc-result">
-        <div className="calc-hero-figure">
-          <small>Invest every month</small>
-          <strong className="tabular">₹{(Math.round(sip / 100) * 100).toLocaleString('en-IN')}</strong>
-        </div>
-        <div className="calc-bars">
+        <p className="calc-key"><span>Invest every month</span><strong className="num">₹{(Math.round(sip / 100) * 100).toLocaleString('en-IN')}</strong></p>
+        <dl className="ruled calc-rows calc-rows--bars">
           {rows.map(([label, val, pct, cls]) => (
             <div key={label}>
-              <div className="calc-bar-head"><span>{label}</span><span className="tabular">{val}</span></div>
-              <div className="calc-bar-track"><span className={cls} style={{ width: `${pct}%` }} /></div>
+              <dt>{label}</dt>
+              <dd className="num">{val}</dd>
+              <span className={`bar${cls}`} style={{ transform: `scaleX(${pct / 100})` }} aria-hidden="true" />
             </div>
           ))}
-        </div>
+        </dl>
         <p className="calc-explain">
           Growth covers the gap of <strong>{formatINR(Math.max(0, future - paid))}</strong> between what you put in
           and what the goal will cost.
@@ -165,9 +155,6 @@ function CoverCalc() {
   const need = income * mult + loans;
   const gap = Math.max(0, need - have);
   const pct = Math.min(100, Math.round((have / need) * 100));
-  const R = 84;
-  const C = 2 * Math.PI * R;
-
   return (
     <div className="calc-grid">
       <div className="calc-controls">
@@ -177,25 +164,16 @@ function CoverCalc() {
         <Slider id="cov-have" label="Life cover you already have" value={have} display={formatINR(have)} min={0} max={30000000} step={500000} onChange={setHave} />
         <p className="calc-note">A rule of thumb: {mult} times yearly income at your age, plus loans. Your real need depends on your family and savings.</p>
       </div>
-      <div className="calc-result calc-result-cover">
-        <div className="gauge">
-          <svg viewBox="0 0 200 200" role="img" aria-label={`${pct}% of the suggested cover is in place`}>
-            <circle cx="100" cy="100" r={R} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="16" />
-            <circle
-              cx="100" cy="100" r={R} fill="none" stroke="#c8f56a" strokeWidth="16" strokeLinecap="round"
-              transform="rotate(-90 100 100)"
-              strokeDasharray={C}
-              strokeDashoffset={C * (1 - pct / 100)}
-              style={{ transition: 'stroke-dashoffset .5s cubic-bezier(.22,1,.36,1)' }}
-            />
-          </svg>
-          <div className="gauge-label"><strong className="tabular">{pct}%</strong><small>covered</small></div>
-        </div>
-        <div className="calc-figures calc-figures-stack">
-          <div className="is-key"><small>Suggested life cover</small><strong className="tabular">{formatINR(need)}</strong></div>
-          <div><small>You have</small><strong className="tabular">{formatINR(have)}</strong></div>
-          <div><small>Gap</small><strong className="tabular">{formatINR(gap)}</strong></div>
-        </div>
+      <div className="calc-result">
+        <p className="calc-key"><span>Suggested life cover</span><strong className="num">{formatINR(need)}</strong></p>
+        <dl className="ruled calc-rows calc-rows--bars">
+          <div>
+            <dt>You have</dt>
+            <dd className="num">{formatINR(have)}, {pct}% covered</dd>
+            <span className="bar is-key" style={{ transform: `scaleX(${pct / 100})` }} aria-hidden="true" />
+          </div>
+          <div><dt>Gap</dt><dd className="num">{formatINR(gap)}</dd></div>
+        </dl>
         <p className="calc-explain">
           {gap === 0
             ? 'By this rule of thumb your family is covered. It is still worth checking the policies are the right kind.'
@@ -218,49 +196,34 @@ export default function Calculators() {
   const Comp = current.Comp;
 
   return (
-    <section className="calcs" id="calculators">
+    <section className="band calcs" id="calculators">
       <div className="container">
         <SectionHead
-          dark
-          center
-          eyebrow="Try it yourself"
+          split
           title="Run the numbers before we meet."
           text="Three quick tools. Move the sliders and watch the answer change."
         />
-        <Reveal className="calc-shell">
-          <div className="calc-tabs" role="tablist" aria-label="Calculators">
-            {tabs.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={tab === t.id}
-                className={tab === t.id ? 'is-on' : ''}
-                onClick={() => setTab(t.id)}
-              >
-                {tab === t.id && <motion.span layoutId="calc-tab" className="calc-tab-bg" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
-                <span>{t.label}</span>
-              </button>
-            ))}
-          </div>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={tab}
-              role="tabpanel"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.28 }}
+        <div className="seg" role="tablist" aria-label="Calculators">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              id={`calc-tab-${t.id}`}
+              aria-selected={tab === t.id}
+              aria-controls="calc-panel"
+              onClick={() => setTab(t.id)}
             >
-              <Comp />
-            </motion.div>
-          </AnimatePresence>
-          <div className="calc-foot">
-            <Link to={`/contact?topic=${encodeURIComponent(current.label)}`} className="btn btn-lime">
-              {current.cta} <FiArrowUpRight aria-hidden="true" />
-            </Link>
-          </div>
-        </Reveal>
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div role="tabpanel" id="calc-panel" aria-labelledby={`calc-tab-${tab}`}>
+          <Comp />
+        </div>
+        <div className="calc-foot">
+          <Link to={`/contact?topic=${encodeURIComponent(current.label)}`} className="link">{current.cta}</Link>
+        </div>
       </div>
     </section>
   );
