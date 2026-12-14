@@ -1,6 +1,4 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { FiArrowUpRight } from 'react-icons/fi';
 import PageHero from '../components/PageHero';
 import { Cta } from '../components/HomeSections';
 import { categories, services } from '../data/site';
@@ -18,58 +16,40 @@ export default function Services() {
   return (
     <main>
       <PageHero
-        eyebrow="Services"
         title="Everything your money needs, in one place."
         text={`${services.length} services across investing, insurance and planning. Filter by what you are looking for.`}
       />
 
-      <section className="catalog">
+      <section className="section section--s catalog">
         <div className="container">
-          <div className="chips chips-filter" role="group" aria-label="Filter services">
+          <div className="chips" role="group" aria-label="Filter services">
             {[{ id: 'all', label: 'All services' }, ...categories].map((c) => (
               <button
                 key={c.id}
                 type="button"
-                className={`chip chip-light${active === c.id ? ' is-on' : ''}`}
+                className="chip"
                 aria-pressed={active === c.id}
                 onClick={() => pick(c.id)}
               >
                 {c.label}
-                <span className="chip-count tabular">
+                <span className="num">
                   {c.id === 'all' ? services.length : services.filter((s) => s.cat === c.id).length}
                 </span>
               </button>
             ))}
           </div>
 
-          <motion.div layout className="catalog-grid">
-            <AnimatePresence mode="popLayout">
-              {list.map((s) => {
-                const Icon = s.icon;
-                return (
-                  <motion.article
-                    layout
-                    key={s.title}
-                    className="catalog-card"
-                    initial={{ opacity: 0, scale: 0.94 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.94 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <div className="catalog-card-top">
-                      <span className="rail-icon"><Icon aria-hidden="true" /></span>
-                      <span className="rail-cat">{labelOf[s.cat]}</span>
-                    </div>
-                    <h2>{s.title}</h2>
-                    <p>{s.text}</p>
-                    <Link to={`/contact?topic=${encodeURIComponent(s.title)}`} className="text-link">
-                      Ask about this <FiArrowUpRight aria-hidden="true" />
-                    </Link>
-                  </motion.article>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
+          <h2 className="catalog-head">{active === 'all' ? 'All services' : labelOf[active]}</h2>
+          <ul className="ruled svc-rows svc-rows--index">
+            {list.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <span className="svc-cat">{labelOf[s.cat]}</span>
+                <Link to={`/contact?topic=${encodeURIComponent(s.title)}`} className="link">Ask about this</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

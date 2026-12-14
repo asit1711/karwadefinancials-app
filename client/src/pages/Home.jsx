@@ -2,19 +2,17 @@ import Hero from '../components/Hero';
 import Story from '../components/Story';
 import ServicesRail from '../components/ServicesRail';
 import Calculators from '../components/Calculators';
-import { Cta, Faq, Partners, Process, Stats, WhyUs } from '../components/HomeSections';
+import { Cta, Days, Faq, WhyUs } from '../components/HomeSections';
 
 export default function Home() {
   return (
     <main>
       <Hero />
-      <Partners />
-      <Stats />
-      <Story />
-      <ServicesRail />
-      <Calculators />
+      <Days />
       <WhyUs />
-      <Process />
+      <ServicesRail />
+      <Story />
+      <Calculators />
       <Faq />
       <Cta />
     </main>

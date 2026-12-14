@@ -1,0 +1,35 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Catalogue",
+  "theme": "loom",
+  "axes": "light/roman-serif/cool",
+  "hero": "Ledge",
+  "nav": "banner over a retracting bar",
+  "footer": "mast",
+  "imagery": "photographs, the client own 2",
+  "photos": [],
+  "entry": "index.css",
+  "fingerprint": "91ae12",
+  "sections": [
+   "Hero",
+   "Band",
+   "Rows",
+   "Switcher",
+   "Pinned",
+   "Switcher",
+   "Rows",
+   "Band",
+   "Footer"
+  ],
+  "signature": "the SIP sum worked out as a ledger beside its chart",
+  "waived": [
+   "39b",
+   "44c"
+  ],
+  "prompt": "light website for a family financial advisor in Nagpur",
+  "date": "2026-12-14"
+ }
+]
