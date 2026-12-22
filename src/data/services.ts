@@ -62,7 +62,7 @@ export type Service = {
   talkTitle: string;
 };
 
-const insurerOptions = "We explain how policies from {{insurers}} differ on the six points above.";
+const insurerOptions = "We explain how policies differ on the six points above.";
 const insuranceRole = ["{{irdai}}", "{{insuranceNotice}} {{policyNotice}}"];
 
 export const services: Service[] = [
@@ -666,7 +666,7 @@ export const services: Service[] = [
       },
       {
         title: "See what lenders ask for",
-        text: "We explain the usual terms and paperwork from {{lenders}}.",
+        text: "We explain the usual terms and paperwork.",
       },
       {
         title: "The lender decides",

@@ -44,7 +44,15 @@ Every unconfirmed detail is in `src/data/facts.ts`. Each one has a text, a quest
 
 Correct the text, then change the status to `confirmed`, or to `hidden` if it should not appear.
 
-Pictures are in the same file under `assets`. Put the original logo in `public/images`, then set its `src`, `width`, `height` and `status`. Use the client's logo file exactly as supplied.
+Pictures are in the same file under `assets`. Put a picture in `public/images`, then set its `src`, `width`, `height` and `status`.
+
+### Details left out for now
+
+The client chose to leave out the IRDAI and AMFI registration details, the lenders and how loan enquiries are paid for. They are still in `src/data/facts.ts` as `hidden`. To add one, fill in its text and set it to `confirmed`: it then appears on the About page, the matching service page and the Disclaimer. `registrationLine` adds a line to the footer of every page.
+
+### Logo
+
+The logo is drawn in `src/components/common/LogoMark.tsx`. `public/images/logo.svg` is the full version for use elsewhere, and `src/app/icon.svg` is the browser tab icon.
 
 ### Go live
 
@@ -58,16 +66,17 @@ Copy `.env.example` to `.env.local` and fill it in. Never commit `.env.local`.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | For launch | Public address, used in search results and sharing links |
 | `NEXT_PUBLIC_SITE_STATUS` | For launch | `preview` or `live` |
-| `EMAIL_HOST`, `EMAIL_USER`, `EMAIL_PASS` | For the form | The email account that sends enquiries |
-| `EMAIL_PORT` | No | 587 by default. Use 465 if the provider asks for it. |
-| `CONTACT_TO_EMAIL` | For the form | Where enquiries are delivered |
+| `EMAIL_USER` | For the form | The Gmail address that sends enquiries |
+| `EMAIL_PASS` | For the form | A Google app password for that address, not its normal password |
+| `CONTACT_TO_EMAIL` | No | Where enquiries are delivered, if it differs from `EMAIL_USER` |
+| `EMAIL_HOST`, `EMAIL_PORT` | No | Google's mail server on port 587 by default. Set these for another provider. |
 | `EMAIL_FROM` | No | The sender address, if it differs from `EMAIL_USER` |
 
 These are read when the site is built, so build again after changing any of them.
 
 ## The enquiry form
 
-The form sends a plain email to `CONTACT_TO_EMAIL`. Nothing is stored on the website, and personal details are never logged or put in the address bar.
+The form sends a plain email through Gmail. To connect it, turn on 2-Step Verification for the Google account, create an app password at https://myaccount.google.com/apppasswords, and set `EMAIL_USER` and `EMAIL_PASS`. Nothing is stored on the website, and personal details are never logged or put in the address bar.
 
 Without the email settings, the form says it isn't connected and points people to WhatsApp and phone. It never claims an enquiry was sent when it was not.
 

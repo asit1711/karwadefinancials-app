@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { LogoMark } from "@/components/common/LogoMark";
 import { facts } from "@/data/facts";
 
 export const alt = "Plan Today. Protect Tomorrow. Grow with Confidence.";
@@ -41,7 +42,10 @@ export default async function Image() {
           </svg>
         ))}
       </div>
-      <div style={{ fontSize: 38, letterSpacing: "-0.03em" }}>{facts.brand.text}</div>
+      <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 38, letterSpacing: "-0.03em" }}>
+        <LogoMark height={56} />
+        {facts.brand.text}
+      </div>
       <div style={{ display: "flex", flexDirection: "column", fontSize: 76, lineHeight: 1.14, letterSpacing: "-0.04em" }}>
         <span>Plan Today.</span>
         <span>Protect Tomorrow.</span>

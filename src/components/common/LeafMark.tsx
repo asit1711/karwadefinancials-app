@@ -5,7 +5,7 @@ const leaves = [
   { turn: 270, colour: "#2F7450" },
 ];
 
-/** Four leaves around a centre. A site motif, not the client's logo. */
+/** Four leaves around a centre. A site motif, separate from the logo. */
 export function LeafMark({ className = "" }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 200 200" className={className}>

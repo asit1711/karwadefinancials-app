@@ -40,6 +40,7 @@ const registrations: { icon: typeof Phone; title: string; id: FactId }[] = [
 
 export default function AboutPage() {
   const { founderPhoto, officePhoto } = assets;
+  const showOfficePhoto = officePhoto.status !== "hidden" && officePhoto.src !== "";
   const shownRegistrations = registrations.filter((row) => facts[row.id].status !== "hidden");
 
   return (
@@ -160,8 +161,8 @@ export default function AboutPage() {
       )}
 
       <section id="office" className="section-y bg-mint">
-        <div className={`wrap grid items-center gap-[clamp(2rem,6vw,5rem)] ${officePhoto.status === "hidden" ? "" : "md:grid-cols-[1.1fr_1fr]"}`}>
-          {officePhoto.src ? (
+        <div className="wrap grid items-center gap-[clamp(2rem,6vw,5rem)] md:grid-cols-[1.1fr_1fr]">
+          {showOfficePhoto && (
             <Image
               src={officePhoto.src}
               width={officePhoto.width}
@@ -170,19 +171,13 @@ export default function AboutPage() {
               sizes="(min-width: 960px) 600px, 90vw"
               className="aspect-4/3 w-full rounded-[28px] object-cover"
             />
-          ) : (
-            officePhoto.status !== "hidden" && (
-              <div className="flex aspect-4/3 w-full items-center justify-center rounded-[28px] border-[1.5px] border-dashed border-leaf bg-white text-center font-semibold text-muted">
-                Photo of the office goes here
-              </div>
-            )
           )}
           <div className="flex flex-col gap-5.5">
             <SectionTitle>Come and see us</SectionTitle>
-            <p className="sm:text-lg">
+            <p className="max-w-115 sm:text-lg">
               <Fact id="address" />
             </p>
-            <OpeningHours />
+            {showOfficePhoto && <OpeningHours />}
             <ButtonRow className="pt-1">
               <ButtonLink href={mapHref}>
                 <MapPin size={19} aria-hidden />
@@ -194,6 +189,14 @@ export default function AboutPage() {
               </ButtonLink>
             </ButtonRow>
           </div>
+          {!showOfficePhoto && (
+            <div className="flex flex-col gap-4 rounded-4xl bg-white p-9 max-sm:px-5 max-sm:py-5.5">
+              <h3 className="font-heading text-[1.375rem] leading-[1.3] font-bold tracking-[-0.02em] text-forest">
+                Opening hours
+              </h3>
+              <OpeningHours />
+            </div>
+          )}
         </div>
       </section>
 

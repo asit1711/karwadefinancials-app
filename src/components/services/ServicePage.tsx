@@ -165,7 +165,7 @@ export function ServicePage({ service }: { service: Service }) {
             <FaqList faqs={service.faqs} openFirst />
           </div>
           <div className="mt-[clamp(2.25rem,5vw,4.5rem)] grid items-start gap-x-[clamp(2rem,7vw,6rem)] gap-y-5 border-t border-[#c5dcc5] pt-[clamp(1.75rem,3.4vw,3rem)] md:grid-cols-[0.72fr_1fr]">
-            <h2 className="font-heading text-h3 font-bold text-forest">Our role</h2>
+            <h2 className="font-heading text-h3 font-bold text-forest">Please note</h2>
             <div className="flex flex-col gap-2.5 leading-[1.6]">
               {service.role
                 .filter((text) => hasContent(text))

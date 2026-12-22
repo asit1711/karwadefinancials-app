@@ -2,16 +2,17 @@ import "server-only";
 import nodemailer from "nodemailer";
 import { enquiryEmail, type Enquiry } from "./enquiry";
 
+/** Gmail needs only EMAIL_USER and EMAIL_PASS. The other settings are for a different provider or inbox. */
 const mailSettings = () => {
   const { EMAIL_HOST, EMAIL_PORT, EMAIL_USER, EMAIL_PASS, EMAIL_FROM, CONTACT_TO_EMAIL } = process.env;
-  if (!EMAIL_HOST || !EMAIL_USER || !EMAIL_PASS || !CONTACT_TO_EMAIL) return null;
+  if (!EMAIL_USER || !EMAIL_PASS) return null;
   return {
-    host: EMAIL_HOST,
+    host: EMAIL_HOST || "smtp.gmail.com",
     port: Number(EMAIL_PORT) || 587,
     user: EMAIL_USER,
     pass: EMAIL_PASS,
     from: EMAIL_FROM || EMAIL_USER,
-    to: CONTACT_TO_EMAIL,
+    to: CONTACT_TO_EMAIL || EMAIL_USER,
   };
 };
 

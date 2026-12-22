@@ -1,9 +1,9 @@
 import { Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Fact } from "@/components/common/Fact";
-import { assets, facts } from "@/data/facts";
+import { LogoMark } from "@/components/common/LogoMark";
+import { facts } from "@/data/facts";
 import { mainLinks, serviceLinks } from "@/data/navigation";
 import { telHref } from "@/lib/site";
 
@@ -23,29 +23,15 @@ function ContactRow({ icon: Icon, children }: { icon: LucideIcon; children: Reac
 }
 
 function Logo() {
-  const { logo } = assets;
-  if (logo.src) {
-    return (
-      <Image
-        src={logo.src}
-        width={logo.width}
-        height={logo.height}
-        alt={logo.alt}
-        sizes="400px"
-        className="h-auto w-full max-w-100 object-contain"
-      />
-    );
-  }
-  if (logo.status === "hidden") {
-    return (
-      <p className="font-heading text-2xl font-extrabold tracking-[-0.03em] text-forest">
-        <Fact id="brand" />
-      </p>
-    );
-  }
   return (
-    <div className="flex aspect-12/5 w-full max-w-100 items-center justify-center rounded-[20px] border-[1.5px] border-dashed border-leaf bg-white text-center font-semibold text-muted max-sm:aspect-3/1">
-      Full Kfinsure logo goes here
+    <div className="flex items-center gap-4">
+      <LogoMark height={68} className="shrink-0" />
+      <div>
+        <p className="font-heading text-[1.75rem] leading-[1.2] font-extrabold tracking-[-0.03em] text-forest">
+          <Fact id="brand" />
+        </p>
+        <p className="text-small font-medium text-action">Plan &nbsp;•&nbsp; Protect &nbsp;•&nbsp; Grow</p>
+      </div>
     </div>
   );
 }
@@ -86,7 +72,7 @@ export function Footer() {
             {shown("email") && (
               <ContactRow icon={Mail}>
                 {facts.email.text.includes("@") ? (
-                  <a href={`mailto:${facts.email.text}`} className="break-all hover:underline">
+                  <a href={`mailto:${facts.email.text}`} className="-my-2.5 inline-block py-2.5 break-all hover:underline">
                     <Fact id="email" />
                   </a>
                 ) : (

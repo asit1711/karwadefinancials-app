@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import { Fact } from "@/components/common/Fact";
 import { RichText } from "@/components/common/RichText";
 import { Lead, PageTitle, Pill } from "@/components/common/Text";
+import { facts } from "@/data/facts";
 import type { LegalBlock, LegalDocument } from "@/data/legal";
 import { hasContent } from "@/lib/content";
 
@@ -45,9 +46,11 @@ export function LegalPage({ document }: { document: LegalDocument }) {
             <Pill>{document.name}</Pill>
             <PageTitle>{document.title}</PageTitle>
             <Lead>{document.lead}</Lead>
-            <p className="text-small text-muted">
-              Last updated: <Fact id="legalDate" />. <Fact id="legalReview" />
-            </p>
+            {(facts.legalDate.status !== "hidden" || facts.legalReview.status !== "hidden") && (
+              <p className="text-small text-muted">
+                <RichText text="Last updated: {{legalDate}}." /> <Fact id="legalReview" />
+              </p>
+            )}
           </div>
           <div className="rounded-[26px] bg-white px-7.5 py-7 max-sm:px-5 max-sm:py-5.5">
             <h2 className="mb-2 font-heading text-h3 font-bold text-forest">In short</h2>

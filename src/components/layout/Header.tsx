@@ -46,7 +46,7 @@ export function Header({ brand }: { brand: ReactNode }) {
         <Link
           href="/"
           onClick={close}
-          className="inline-flex min-h-11 items-center font-heading text-[1.3125rem] font-extrabold tracking-[-0.03em] whitespace-nowrap text-forest"
+          className="inline-flex min-h-11 items-center gap-2.75 font-heading text-[1.3125rem] font-extrabold tracking-[-0.03em] whitespace-nowrap text-forest"
         >
           {brand}
         </Link>

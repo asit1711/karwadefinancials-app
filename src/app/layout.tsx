@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import { Fact } from "@/components/common/Fact";
+import { LogoMark } from "@/components/common/LogoMark";
 import { ContactDock } from "@/components/layout/ContactDock";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { openItems } from "@/data/facts";
 import { siteName } from "@/lib/metadata";
 import { isLive, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -37,10 +39,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         {!isLive && (
           <aside aria-label="Preview" className="bg-gold-soft px-5 py-2.5 text-center text-sm leading-[1.45]">
-            Preview. Gold marks details for the client to confirm.
+            {openItems().length > 0
+              ? "Preview. Gold marks details for the client to confirm."
+              : "Preview. This website is not public yet."}
           </aside>
         )}
-        <Header brand={<Fact id="brand" />} />
+        <Header
+          brand={
+            <>
+              <LogoMark height={34} />
+              <Fact id="brand" />
+            </>
+          }
+        />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>

@@ -19,42 +19,42 @@ type FactGroup = Record<string, Fact>;
 const business = {
   brand: {
     text: "Karwade Financial",
-    status: "confirm",
+    status: "confirmed",
     ask: "Which name should the public see: Karwade Financial or Kfinsure?",
   },
   businessName: {
     text: "Karwade Financial and Insurance Service",
-    status: "confirm",
+    status: "confirmed",
     ask: "Is this the exact business name (Service, not Services)?",
   },
-  founder: { text: "Chandrakant Karwade", status: "confirm", ask: "Is the founder's name spelled correctly?" },
-  since: { text: "1986", status: "confirm", ask: "Is this the year the business started?" },
+  founder: { text: "Chandrakant Karwade", status: "confirmed", ask: "Is the founder's name spelled correctly?" },
+  since: { text: "1986", status: "confirmed", ask: "Is this the year the business started?" },
   founderStory: {
     text: "[Two or three sentences in Chandrakant Karwade's own words: why the business began, and what has stayed the same. Qualifications, if any.]",
-    status: "confirm",
+    status: "hidden",
     ask: "Please send a short bio in the founder's own words, with any qualifications.",
   },
 } satisfies FactGroup;
 
 const contact = {
-  phone: { text: "+91 98222 37375", status: "confirm", ask: "Is this the right number for calls?" },
-  whatsapp: { text: "+91 98222 37375", status: "confirm", ask: "Is this the right number for WhatsApp?" },
-  email: { text: "[Email to confirm]", status: "confirm", ask: "Which email address should the website show?" },
+  phone: { text: "+91 98222 37375", status: "confirmed", ask: "Is this the right number for calls?" },
+  whatsapp: { text: "+91 98222 37375", status: "confirmed", ask: "Is this the right number for WhatsApp?" },
+  email: { text: "karwadefinancial@gmail.com", status: "confirmed", ask: "Which email address should the website show?" },
   address: {
     text: "National Indian Mutual Building, Mount Road, Sadar, Nagpur 440001",
-    status: "confirm",
+    status: "confirmed",
     ask: "Is the office address correct and complete?",
   },
-  addressShort: { text: "Mount Road, Sadar, Nagpur", status: "confirm", ask: "Is this short form of the address right?" },
-  hoursWeekdays: { text: "9 am to 6 pm", status: "confirm", ask: "Opening hours, Monday to Friday?" },
-  hoursSaturday: { text: "10 am to 4 pm", status: "confirm", ask: "Opening hours on Saturday?" },
-  hoursSunday: { text: "Closed", status: "confirm", ask: "Is the office closed on Sunday?" },
-  replyTime: { text: "[Usual reply time]", status: "confirm", ask: "How soon do you usually reply to an enquiry?" },
-  areas: { text: "[Areas served, to confirm]", status: "confirm", ask: "Do you work with people outside Nagpur?" },
-  atOffice: { text: "at the office", status: "confirm", ask: "Can people come and speak to someone at the office?" },
+  addressShort: { text: "Mount Road, Sadar, Nagpur", status: "confirmed", ask: "Is this short form of the address right?" },
+  hoursWeekdays: { text: "9 am to 6 pm", status: "confirmed", ask: "Opening hours, Monday to Friday?" },
+  hoursSaturday: { text: "9 am to 6 pm", status: "confirmed", ask: "Opening hours on Saturday?" },
+  hoursSunday: { text: "Closed", status: "confirmed", ask: "Is the office closed on Sunday?" },
+  replyTime: { text: "We answer enquiries every working day.", status: "confirmed", ask: "How soon do you usually reply to an enquiry?" },
+  areas: { text: "[Areas served, to confirm]", status: "hidden", ask: "Do you work with people outside Nagpur?" },
+  atOffice: { text: "at the office", status: "confirmed", ask: "Can people come and speak to someone at the office?" },
   remoteHelp: {
     text: "No. We can talk by phone or on WhatsApp. You are also welcome to visit.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Can everything start by phone or WhatsApp, without a visit?",
   },
 } satisfies FactGroup;
@@ -62,112 +62,110 @@ const contact = {
 const service = {
   firstFree: {
     text: "the first conversation is free",
-    status: "confirm",
+    status: "confirmed",
     ask: "Is the first conversation free of charge?",
   },
   followUp: {
     text: "Help with paperwork, renewals and questions along the way.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Do you help clients with paperwork and renewals?",
   },
   afterSale: {
     text: "Renewals, changes and paperwork carry on after you sign. So do we.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Do you stay in touch with clients after they buy?",
   },
   healthClaimHelp: {
     text: "We can explain the steps and the papers it asks for.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Do you explain health claims and the papers needed?",
   },
   lifeClaimHelp: {
     text: "We can explain the papers the insurer asks for.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Do you help families with the papers for a life claim?",
   },
   motorHelp: {
     text: "We can remind you about renewals and explain the claim papers.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Do you send motor renewal reminders and explain claim papers?",
   },
-  insurers: { text: "[insurers to confirm]", status: "confirm", ask: "Which insurers do you represent?" },
-  loans: { text: "Loans", status: "confirm", ask: "Should loans stay on the website?" },
-  loanHome: { text: "Home", status: "confirm", ask: "Do you handle home loans?" },
-  loanBusiness: { text: "Business", status: "confirm", ask: "Do you handle business loans?" },
-  loanPersonal: { text: "Personal", status: "confirm", ask: "Do you handle personal loans?" },
-  loanVehicle: { text: "Vehicle", status: "confirm", ask: "Do you handle vehicle loans?" },
-  lenders: { text: "[lenders to confirm]", status: "confirm", ask: "Which lenders do you work with?" },
+  loans: { text: "Loans", status: "confirmed", ask: "Should loans stay on the website?" },
+  loanHome: { text: "Home", status: "confirmed", ask: "Do you handle home loans?" },
+  loanBusiness: { text: "Business", status: "confirmed", ask: "Do you handle business loans?" },
+  loanPersonal: { text: "Personal", status: "confirmed", ask: "Do you handle personal loans?" },
+  loanVehicle: { text: "Vehicle", status: "confirmed", ask: "Do you handle vehicle loans?" },
 } satisfies FactGroup;
 
 const compliance = {
   irdai: {
     text: "[Type of agent or intermediary, IRDAI registration number and insurers represented]",
-    status: "confirm",
+    status: "hidden",
     ask: "Insurance: type of agent or intermediary, IRDAI registration number and insurers represented?",
   },
   amfi: {
     text: "[AMFI-registered mutual fund distributor, ARN and validity date]",
-    status: "confirm",
+    status: "hidden",
     ask: "Mutual funds: AMFI registration number (ARN) and validity date?",
   },
   lenderRole: {
     text: "[Lenders worked with, and in what role]",
-    status: "confirm",
+    status: "hidden",
     ask: "Loans: which lenders, and in what role?",
   },
   registrationLine: {
     text: "[AMFI ARN and IRDAI registration details]",
-    status: "confirm",
+    status: "hidden",
     ask: "Short registration line for the footer?",
   },
   insuranceNotice: {
     text: "Insurance is the subject matter of solicitation.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Compliance: is this insurance notice right?",
   },
   policyNotice: {
     text: "Read the policy wording carefully before you buy.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Compliance: is this policy notice right?",
   },
   fundNotice: {
     text: "Mutual fund investments are subject to market risks. Read all scheme-related documents carefully.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Compliance: is this mutual fund notice right?",
   },
   loanNotice: {
     text: "Loans are subject to the lender's approval and terms.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Compliance: is this loan notice right?",
   },
   freeLook: {
     text: "30 days",
-    status: "confirm",
+    status: "confirmed",
     ask: "Compliance: is the free-look period for new life and health policies still 30 days?",
   },
   bonusGap: {
     text: "A gap of more than 90 days usually means losing your no-claim bonus.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Compliance: is the 90-day limit for the no-claim bonus still right?",
   },
   earlyRepayment: {
     text: "Often, yes, for floating-rate loans to individuals. Fixed-rate loans can still carry a charge.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Compliance: is this summary of early repayment charges right?",
   },
   fundCommission: {
     text: "As a distributor, we receive commission from the fund company. It is part of the yearly cost of a regular plan. Direct plans do not include it, but you choose and manage them yourself.",
-    status: "confirm",
+    status: "hidden",
     ask: "Is this how you are paid for mutual funds?",
   },
   loanFee: {
     text: "[How the business is paid for loan enquiries]",
-    status: "confirm",
+    status: "hidden",
     ask: "How are you paid for loan enquiries?",
   },
   howPaid: {
     text: "We may receive commission from insurers, fund companies or lenders when you buy a product or take a loan through us.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Compliance: is this summary of how you are paid right?",
   },
 } satisfies FactGroup;
@@ -175,43 +173,43 @@ const compliance = {
 const legal = {
   legalReview: {
     text: "Draft, for legal review.",
-    status: "confirm",
+    status: "hidden",
     ask: "Has a qualified person reviewed the Privacy Policy and Disclaimer? If so, set this to hidden.",
   },
-  legalDate: { text: "[date]", status: "confirm", ask: "Date the Privacy Policy and Disclaimer were last updated?" },
+  legalDate: { text: "[date]", status: "hidden", ask: "Date the Privacy Policy and Disclaimer were last updated?" },
   privacyStorage: {
     text: "Your enquiry is sent to our office by email. It is not stored on this website.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Will enquiries only be emailed, and not stored anywhere else?",
   },
   privacyProviders: {
-    text: "[Companies that host the website and deliver email, to confirm]",
-    status: "confirm",
+    text: "Vercel hosts this website and Google provides our email, so your enquiry passes through their systems. These may be outside India.",
+    status: "confirmed",
     ask: "Which companies host the website and deliver its email?",
   },
   privacyRetention: {
-    text: "[Time enquiries are kept, to confirm]",
-    status: "confirm",
+    text: "We keep your details for up to 12 months after we last heard from you.",
+    status: "confirmed",
     ask: "How long do you keep an enquiry?",
   },
   privacyCookies: {
     text: "This website does not use advertising or tracking cookies.",
-    status: "confirm",
+    status: "confirmed",
     ask: "Is it right that the website will have no advertising or tracking cookies?",
   },
   privacyContact: {
-    text: "[name of the person responsible]",
-    status: "confirm",
+    text: "our office",
+    status: "confirmed",
     ask: "Who answers privacy questions?",
   },
   privacyReply: {
-    text: "[number of days]",
-    status: "confirm",
+    text: "30 days",
+    status: "confirmed",
     ask: "How many days do you need to answer a privacy request?",
   },
   privacyBoard: {
-    text: "If you are not happy with our reply, you can complain to the Data Protection Board of India.",
-    status: "confirm",
+    text: "If you are not happy with our reply, the Digital Personal Data Protection Act, 2023 lets you complain to the Data Protection Board of India once that part of the Act is in force.",
+    status: "confirmed",
     ask: "Legal: is this complaints route right?",
   },
 } satisfies FactGroup;
@@ -231,21 +229,13 @@ export const facts: Record<FactId, Fact> = all;
 /** Pictures the client still has to supply. Put the file in public/images, then fill in `src`, `width` and `height`. */
 export type Asset = { src: string; width: number; height: number; alt: string; status: FactStatus; ask: string };
 
-export const assets: Record<"logo" | "officePhoto" | "founderPhoto", Asset> = {
-  logo: {
-    src: "",
-    width: 0,
-    height: 0,
-    alt: "Kfinsure – Karwade Financial and Insurance Service",
-    status: "confirm",
-    ask: "Please send the original Kfinsure logo file.",
-  },
+export const assets: Record<"officePhoto" | "founderPhoto", Asset> = {
   officePhoto: {
     src: "",
     width: 0,
     height: 0,
     alt: "The office in Sadar, Nagpur",
-    status: "confirm",
+    status: "hidden",
     ask: "Please send a photo of the office.",
   },
   founderPhoto: {
@@ -253,7 +243,7 @@ export const assets: Record<"logo" | "officePhoto" | "founderPhoto", Asset> = {
     width: 864,
     height: 1315,
     alt: "Chandrakant Karwade, founder",
-    status: "confirm",
+    status: "confirmed",
     ask: "Can we use this portrait, or is there a better one?",
   },
 };

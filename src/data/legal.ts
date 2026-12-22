@@ -85,7 +85,7 @@ export const privacyPolicy: LegalDocument = {
     },
     {
       title: "Changes to this policy",
-      blocks: ["If we change this policy, we will update this page and the date at the top."],
+      blocks: ["If we change this policy, we will update this page."],
     },
   ],
 };
