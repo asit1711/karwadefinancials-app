@@ -1,0 +1,165 @@
+@import "tailwindcss" source(none);
+@source "../**/*.{ts,tsx}";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-bg: #f8faf6;
+  --color-mint: #eaf5e9;
+  --color-mist: #f1f7f0;
+  --color-sage: #dceedd;
+  --color-soft: #b8ddbb;
+  --color-leaf: #8ac294;
+  --color-green: #39865a;
+  --color-action: #2f7450; /* green, darkened so white text passes WCAG AA */
+  --color-forest: #173d2b;
+  --color-forest-soft: #234a37;
+  --color-on-forest: #d3e5d5;
+  --color-gold: #d6b978;
+  --color-gold-soft: #f3e8cb;
+  --color-ink: #24352b;
+  --color-muted: #5a675d;
+  --color-line: #dce6da;
+  --color-field: #7f9484;
+  --color-error: #a3341f;
+
+  --breakpoint-*: initial;
+  --breakpoint-xs: 24.375rem; /* 390px */
+  --breakpoint-sm: 43.75rem; /* 700px */
+  --breakpoint-md: 60rem; /* 960px */
+  --breakpoint-lg: 68.75rem; /* 1100px */
+  --breakpoint-xl: 80rem; /* 1280px */
+
+  --text-h1: clamp(2.0625rem, 6vw, 3.375rem);
+  --text-h1--line-height: 1.12;
+  --text-h1--letter-spacing: -0.038em;
+  --text-h1-wide: min(3.375rem, 3.9vw);
+  --text-h1-wide--line-height: 1.12;
+  --text-h1-wide--letter-spacing: -0.038em;
+  --text-h2: clamp(2rem, 3.6vw, 3rem);
+  --text-h2--line-height: 1.14;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: 1.3125rem;
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.02em;
+  --text-statement: clamp(1.5625rem, 3vw, 2.5rem);
+  --text-statement--line-height: 1.32;
+  --text-statement--letter-spacing: -0.025em;
+  --text-lead: clamp(1.125rem, 1.5vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+
+  --shadow-card: 0 28px 64px rgb(23 61 43 / 0.2);
+  --shadow-float: 0 16px 36px rgb(23 61 43 / 0.2);
+  --shadow-mini: 0 14px 34px rgb(23 61 43 / 0.13);
+  --shadow-chip: 0 8px 20px rgb(23 61 43 / 0.12);
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-settle: settle 0.8s var(--ease-settle) backwards;
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), "Segoe UI", sans-serif;
+  --font-heading: var(--font-manrope), "Segoe UI", sans-serif;
+}
+
+@utility wrap {
+  width: min(77.5rem, 100% - 2 * clamp(1.25rem, 5vw, 4rem));
+  margin-inline: auto;
+}
+
+@utility section-y {
+  padding-block: clamp(2.375rem, 8vw, 7rem);
+}
+
+@layer base {
+  html {
+    /* Room for the sticky header, and for the contact bar on phones and tablets. */
+    scroll-padding-block: 4.75rem 5.5rem;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* A detail the client still has to confirm. Only ever visible in preview. */
+.to-confirm {
+  border-radius: 3px;
+  background: rgb(214 185 120 / 0.32);
+  color: inherit;
+  box-shadow: inset 0 -2px var(--color-gold);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Scroll-driven touches. Browsers without support simply show the finished state. */
+@supports (animation-timeline: view()) {
+  @keyframes grow-line {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  .line-fill {
+    transform-origin: top;
+    animation: grow-line linear both;
+    animation-timeline: view();
+    animation-range: cover 25% cover 65%;
+  }
+
+  .appear-on-scroll {
+    animation: appear linear both;
+    animation-timeline: scroll();
+    animation-range: 380px 520px;
+  }
+}

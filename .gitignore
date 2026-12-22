@@ -1,8 +1,12 @@
 node_modules
 .env
+.env*.local
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.vercel
 dist
 build
 .DS_Store
 *.log
-client/node_modules
-client/dist
