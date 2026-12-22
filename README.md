@@ -105,6 +105,5 @@ Any host that runs Node.js also works: `npm run build`, then `npm start`.
 | `src/components` | Page sections and shared parts |
 | `src/data` | All wording: facts, services, questions, legal pages |
 | `src/lib` | Form rules, email, links and page descriptions |
-| `client`, `server`, `img` | The previous website. Not used by this one. |
 
 Colours, type sizes and spacing are in `src/app/globals.css`.
