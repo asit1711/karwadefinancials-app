@@ -23,7 +23,6 @@ Then open http://localhost:3000.
 The site starts in **preview**. In preview:
 
 - details the client has not confirmed are marked in gold
-- a strip at the top says it is a preview
 - search engines are told to stay out
 
 To list everything the client still needs to confirm:

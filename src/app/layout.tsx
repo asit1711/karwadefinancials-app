@@ -6,7 +6,6 @@ import { LogoMark } from "@/components/common/LogoMark";
 import { ContactDock } from "@/components/layout/ContactDock";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { openItems } from "@/data/facts";
 import { siteName } from "@/lib/metadata";
 import { isLive, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -37,13 +36,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        {!isLive && (
-          <aside aria-label="Preview" className="bg-gold-soft px-5 py-2.5 text-center text-sm leading-[1.45]">
-            {openItems().length > 0
-              ? "Preview. Gold marks details for the client to confirm."
-              : "Preview. This website is not public yet."}
-          </aside>
-        )}
         <Header
           brand={
             <>
