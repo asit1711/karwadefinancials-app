@@ -7,6 +7,7 @@ import { Expectations } from "@/components/home/Expectations";
 import { FounderPreview } from "@/components/home/FounderPreview";
 import { Hero } from "@/components/home/Hero";
 import { HowWeWork } from "@/components/home/HowWeWork";
+import { PartnerStrip } from "@/components/home/PartnerStrip";
 import { ServiceCards } from "@/components/home/ServiceCards";
 import { BusinessData } from "@/components/layout/BusinessData";
 import { homeFaqs } from "@/data/home";
@@ -24,6 +25,7 @@ export default function HomePage() {
     <>
       <BusinessData />
       <Hero />
+      <PartnerStrip />
       <section className="section-y bg-white">
         <p className="wrap max-w-235 text-center font-heading text-statement font-semibold text-balance text-forest">
           <Fact id="businessName" /> helps individuals and families in Nagpur with insurance, mutual funds and loans.

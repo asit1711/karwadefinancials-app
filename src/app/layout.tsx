@@ -29,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#eaf5e9" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" data-scroll-behavior="smooth" className={`${inter.variable} ${manrope.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning data-scroll-behavior="smooth" className={`${inter.variable} ${manrope.variable}`}>
       <body>
         <a
           href="#main"
